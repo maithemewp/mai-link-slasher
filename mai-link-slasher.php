@@ -4,7 +4,8 @@
  * Plugin Name:     Mai Link Slasher
  * Plugin URI:      https://bizbudding.com/
  * Description:     Forces a trailing slash on interal links within the content.
- * Version:         0.1.0
+ * Version:         0.1.1
+ * Requires PHP:    8.1
  *
  * Author:          BizBudding
  * Author URI:      https://bizbudding.com
@@ -13,7 +14,7 @@
 namespace Mai\LinkSlasher;
 
 use WP_HTML_Tag_Processor;
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
+use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -100,7 +101,7 @@ add_action( 'plugins_loaded', __NAMESPACE__ . '\updater' );
  */
 function updater() {
 	// Bail if plugin updater is not loaded.
-	if ( ! class_exists( 'YahnisElsts\PluginUpdateChecker\v5\PucFactory' ) ) {
+	if ( ! class_exists( 'YahnisElsts\PluginUpdateChecker\v6\PucFactory' ) ) {
 		return;
 	}
 
